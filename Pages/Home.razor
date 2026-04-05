@@ -1,0 +1,51 @@
+@page "/"
+@inject IJSRuntime JSRuntime
+@implements IAsyncDisposable
+
+<PageTitle>3D Drone Template</PageTitle>
+
+<div class="main-container">
+    <canvas id="renderCanvas"></canvas>
+
+    <div class="hud-overlay">
+        <div class="hud-top">
+            <div class="hud-title">
+                UNIT: RUST_DRONE_01<br />
+                <span style="font-size: 0.7rem; opacity: 0.8; letter-spacing: 1px;">SYSTEM STATUS: NOMINAL</span>
+            </div>
+            <div class="hud-stats">
+                COORD: 0.00 / 1.00 / 0.00<br />
+                POWER: 98%<br />
+                ALT: 1.0m
+            </div>
+        </div>
+        
+        <div class="hud-bottom">
+            <div class="hud-control-info">
+                USE WASD TO MOVE, MOUSE TO ORBIT & SCROLL TO ZOOM
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JSRuntime.InvokeVoidAsync("DroneApp.init", "renderCanvas");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try 
+        {
+            await JSRuntime.InvokeVoidAsync("DroneApp.dispose");
+        }
+        catch (JSDisconnectedException) 
+        {
+            // Ignore if JS runtime is already gone
+        }
+    }
+}

@@ -1,0 +1,46 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+*.vspscc
+*.vssscc
+*.userosscache
+*.sln.docstates
+
+# .NET / MSBuild
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+Generated\ Files/
+_Changelog.bin
+[Ll]og/
+[Ll]ogs/
+
+# User-specific
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userosscache
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+
+# Project-specific
+wwwroot/decode/
+wwwroot/_framework/
+wwwroot/_bin/
+wwwroot/_content/
+wwwroot/appsettings.Development.json
